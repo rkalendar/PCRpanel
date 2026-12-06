@@ -37,6 +37,7 @@
 - [Output Files](#output-files)
 - [Use Cases](#use-cases)
 - [Best Practices](#best-practices)
+- [Comparison with Other Tools](#comparison-with-other-tools)
 - [Related Tools](#related-tools)
 - [Troubleshooting](#troubleshooting)
 - [FAQ](#faq)
@@ -1215,6 +1216,25 @@ multiplex=true
 ```
 
 Large panels, and panels with long adapter tails, are more likely to need extra tubes (Panel3, Panel4, …): every primer in a tube is checked against every other, and the more primers a tube holds, the more likely a new one dimerises with one of them. The [Panel assembly](#interpreting-the-panel-assembly-notes) section reports how many tubes the panel needs; the extra tubes are usually much smaller than Panel1 and Panel2.
+
+---
+
+## Comparison with Other Tools
+
+Comparison of primer design tools for targeted sequencing, with the use cases supported by PCRpanel indicated. This is Table 2 of the [PCRpanel paper](https://doi.org/10.1186/s12859-026-06648-0), with one correction.
+
+| Scope | Typical output | Representative tools & resources | PCRpanel |
+|---|---|---|---|
+| **Single plex & qPCR assays** | 1–2 primer pairs (± hydrolysis probe) | Primer3 / Primer3Plus; Primer BLAST; PrimerQuest & OligoAnalyzer (IDT); PrimerXL (LGC); Thermo Fisher TaqMan Assay Design; Roche UPL; Qiagen WebBench | Yes, single or few primer pairs; hydrolysis probes are not designed |
+| **Medium plex PCR (≤100 amplicons)** | Disease panels, gene fusion screens | MPprimer; MultiPLX; PrimerSuite; Primer Miner; Hi plex; AmpliPrime; ddPCR Design Studio | Yes |
+| **Ultra-high plex tiling (≥100 amplicons)** | Whole genome viral panels, exon tiling | [PrimerPooler](https://github.com/ssb22/PrimerPooler); PrimalScheme; ARTIC Panel Designer; ATLAS Seq; hyPR PCR; EASY Primer; CRISPResso pools | Yes, the primary use case; odd/even partitioning into complementary pools gives contiguous tiling wherever unique primer sites exist |
+| **Commercial turnkey platforms** | Locked reagent + software bundles | Ion AmpliSeq Designer; Illumina TruSight & DesignStudio; Agilent SureDesign; Roche NimbleDesign; Qiagen QIAseq; Thermo Fisher Oncomine | Not applicable, open-source, not tied to a reagent bundle |
+| **Capture / CRISPR assisted enrichment** | Guide RNA sets or hybridisation baits | CATCH; COSMID; Cas Oligo; Mosaicatcher; Agilent SureSelect Custom | No, does not generate guide RNA sets or hybridisation baits; amplicons can be designed around user-supplied target sites |
+| **Variant aware / population scale tools** | Degenerate or adaptive tiling | KinderMiner; ampliconScribe; EasyPrimer; TilingAmpliconDesigner | Partial, a homology mode designs consensus primers from a multiple alignment of related sequences, but population allele frequencies are not used and primers are not made variant-tolerant at population scale |
+
+> **Correction to the published Table 2:** in the article, PrimerPooler is listed under "Medium plex PCR (≤100 amplicons)". It belongs under "Ultra-high plex tiling (≥100 amplicons)", as shown above: PrimerPooler supports ultra-high multiplexing and was evaluated by its authors on 2,324 primer sequences from 56 genes. PrimerPooler does not design primers; it distributes existing primer pairs among pools and checks their interactions. We thank Silas S. Brown for pointing out the error.
+>
+> Brown, S.S., Chen, Y.-W., Wang, M., Clipson, A., Ochoa, E., & Du, M.-Q. 2017. PrimerPooler: automated primer pooling to prepare library for targeted sequencing. *Biology Methods and Protocols*, 2(1), bpx006. <https://doi.org/10.1093/biomethods/bpx006>
 
 ---
 
