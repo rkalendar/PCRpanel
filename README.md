@@ -1357,7 +1357,7 @@ PCRpanel generates primer candidates optimised for multiplex compatibility and s
 
 If you use PCRpanel in your research, please cite:
 
-> Kalendar, R., Daniyarov, A., Serikzhan, A., Kairov, U., Basharova, D., Toleuzhanova, A., Bekbayeva, A., Romanova, A., & Zholdybayeva, E. 2026. PCRpanel: automated design of ultra-multiplex PCR panels for targeted amplicon sequencing. *BMC Bioinformatics*. <https://doi.org/10.1186/s12859-026-06648-0>
+> Kalendar, R., Daniyarov, A., Serikzhan, A., Kairov, U., Basharova, D., Toleuzhanova, A., Bekbayeva, A., Romanova, A., & Zholdybayeva, E. 2026. PCRpanel: automated design of ultra-multiplex PCR panels for targeted amplicon sequencing. *BMC Bioinformatics*, 27:310. <https://doi.org/10.1186/s12859-026-06648-0>
 
 ---
 
